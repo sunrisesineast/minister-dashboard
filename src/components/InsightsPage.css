@@ -1,0 +1,412 @@
+.insights-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 24px;
+}
+
+/* ── Intro (matches Reports / Issues) ── */
+.insights-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.insights-intro__breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-outline);
+}
+
+.insights-intro__title {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-on-surface);
+}
+
+.insights-intro__description {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-on-surface-variant);
+}
+
+/* ── Section panels (bordered intelligence containers) ── */
+.insights-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.15s ease;
+}
+
+.insights-panel:hover {
+  border-color: var(--color-outline);
+}
+
+.insights-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-outline-variant);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-on-surface-variant);
+}
+
+.insights-panel__header svg {
+  color: var(--color-outline);
+}
+
+.insights-panel__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Intelligence units (nested cards) ── */
+.insights-unit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+}
+
+.insights-unit--flush {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.insights-unit__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.insights-unit__area {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-outline);
+}
+
+.insights-unit__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-outline);
+}
+
+.insights-unit__title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--color-on-surface);
+}
+
+.insights-unit__body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-on-surface-variant);
+}
+
+.insights-unit__footer {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.insights-unit__footer--text {
+  align-items: stretch;
+  padding-top: 14px;
+}
+
+.insights-unit__stat {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-on-surface);
+}
+
+.insights-unit__meta {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-outline);
+}
+
+/* ── Chips (10% semantic tint per design system) ── */
+.insights-chip {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.insights-chip--economic {
+  background: color-mix(in srgb, var(--color-secondary-container) 35%, transparent);
+  color: var(--color-on-secondary-container);
+}
+
+.insights-chip--education {
+  background: color-mix(in srgb, #c8b8e8 35%, transparent);
+  color: #4a3f6b;
+}
+
+.insights-chip--priority {
+  background: color-mix(in srgb, var(--color-error) 12%, transparent);
+  color: var(--color-error);
+}
+
+.insights-chip--water {
+  background: color-mix(in srgb, var(--color-secondary-container) 35%, transparent);
+  color: var(--color-on-secondary-container);
+}
+
+/* ── Agency performance cards ── */
+.insights-agency-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.15s ease;
+}
+
+.insights-agency-card:hover {
+  border-color: var(--color-outline);
+}
+
+.insights-agency-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.insights-agency-card__name {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+
+.insights-agency-card__domain {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+}
+
+.insights-agency-card__metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+
+.insights-agency-card__days {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-on-surface);
+}
+
+.insights-agency-card__label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-outline);
+}
+
+/* ── Policy sentiment bar ── */
+.insights-sentiment-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.insights-sentiment-bar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+}
+
+.insights-sentiment-bar__track {
+  height: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-container);
+  overflow: hidden;
+}
+
+.insights-sentiment-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+}
+
+/* ── Critical issue (accent callout card) ── */
+.insights-panel--critical {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  padding: 0;
+  background: color-mix(in srgb, var(--color-error-container) 45%, var(--color-surface-container-lowest));
+  border-color: color-mix(in srgb, var(--color-error) 18%, var(--color-outline-variant));
+}
+
+.insights-panel--critical:hover {
+  border-color: color-mix(in srgb, var(--color-error) 28%, var(--color-outline));
+}
+
+.insights-critical__accent {
+  flex-shrink: 0;
+  width: 4px;
+  background: var(--color-error);
+}
+
+.insights-critical__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.insights-critical__icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius);
+  background: var(--color-surface-container-lowest);
+  color: var(--color-error);
+}
+
+.insights-critical__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-error);
+}
+
+.insights-critical__title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--color-on-surface);
+}
+
+.insights-critical__text {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-on-surface-variant);
+  max-width: 320px;
+}
+
+.insights-critical__cta {
+  margin-top: 4px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.insights-critical__cta:hover {
+  background: var(--color-primary-container);
+}
+
+.insights-critical__cta:active {
+  transform: scale(0.98);
+}
+
+/* ── Responsive ── */
+@media (min-width: 480px) {
+  .insights-intro__title {
+    font-size: 36px;
+  }
+
+  .insights-panel {
+    padding: 20px;
+  }
+
+  .insights-unit__stat {
+    font-size: 32px;
+  }
+}
+
+@media (min-width: 768px) {
+  .insights-page {
+    gap: 28px;
+  }
+
+  .insights-intro__title {
+    font-size: 42px;
+  }
+
+  .insights-panel__stack {
+    gap: 12px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .insights-intro__title {
+    font-size: 48px;
+  }
+}

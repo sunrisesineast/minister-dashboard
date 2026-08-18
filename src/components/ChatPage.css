@@ -1,0 +1,39 @@
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: calc(100vh - 80px - var(--margin-mobile));
+  padding-bottom: 8px;
+}
+
+.chat-page__hero {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chat-page__title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-on-surface);
+}
+
+.chat-page__subtitle {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-on-surface-variant);
+}
+
+@media (min-width: 768px) {
+  .chat-page {
+    min-height: calc(100vh - 80px - var(--margin-tablet));
+  }
+
+  .chat-page__title {
+    font-size: 32px;
+  }
+}

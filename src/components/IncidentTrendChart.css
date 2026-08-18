@@ -1,0 +1,38 @@
+.incident-trend-chart {
+  width: 100%;
+  height: 168px;
+}
+
+.incident-trend-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius);
+  background: var(--color-surface-container-lowest);
+  box-shadow: 0 4px 12px rgba(25, 28, 30, 0.08);
+}
+
+.incident-trend-tooltip__day {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-outline);
+}
+
+.incident-trend-tooltip__count {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+
+.incident-trend-tooltip__flag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--color-error);
+}
