@@ -1,0 +1,24 @@
+---
+description: Keep demo features typed and routable so they can be wired to real APIs later
+alwaysApply: true
+---
+
+# Demo shape, later wiring
+
+This app is a demo. Build features as if a real backend will replace mocks — do not take shortcuts that have to be rewritten.
+
+- Put contracts in `src/types`. Mock data implements those types; stats and counts are derived from item lists, not hardcoded beside them.
+- Reuse stable IDs across surfaces (`drainage-sector-7`, `youth-employment`). Do not invent a second ID for the same issue.
+- UI components receive data + callbacks. They do not import `mock*` modules or call `setActiveTab`. Actions are objects (`kind`, `issueId`, `themeId`, `prompt`) dispatched by `App`.
+- Session helpers (`createBriefingSession`, `markAndAdvance`) stand in for API calls. Keep those signatures; later swap the body for `POST`/`PATCH`.
+- Prompt builders (`buildBriefingAgentPrompt`, `buildCitizenResponsePrompt`) are the seam for tool-backed agent context. Include item IDs in prompts.
+- Local React state is fine for demo persistence. Do not add fake network delays unless the delay *is* the demo (e.g. the youth employment research steps).
+- Prefer navigating to an existing tab over a dead-end modal. If a destination is not wired yet (inbox deep-link, reports article), still emit the typed action.
+
+```tsx
+// ❌ BAD — presentational component owns navigation and mock data
+onClick={() => { setTab('issues'); setIssue(mockIssueDossier) }}
+
+// ✅ GOOD — typed action, parent routes it
+onAction({ kind: 'openIssue', issueId: item.issueId, label: 'Open dossier' }, item)
+```

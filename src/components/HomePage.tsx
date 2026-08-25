@@ -1,14 +1,19 @@
 import { ArrowRight, Calendar, Sparkles } from 'lucide-react'
-import type { BriefingData } from '../data/mockBriefing'
+import { countByStatus } from '../data/briefingSession'
+import type { BriefingData, BriefingSession } from '../types/briefing'
 import './HomePage.css'
 
 interface HomePageProps {
   data: BriefingData
+  session?: BriefingSession | null
   onStartBriefing?: () => void
 }
 
-export default function HomePage({ data, onStartBriefing }: HomePageProps) {
+export default function HomePage({ data, session, onStartBriefing }: HomePageProps) {
   const { greeting, dateLabel, summary, stats } = data
+  const canContinue = Boolean(session && !session.completedAt)
+  const remaining = session && !session.completedAt ? countByStatus(session, 'pending') : 0
+  const ctaLabel = canContinue ? 'Continue Briefing' : 'Start Briefing'
 
   return (
     <div className="home-page">
@@ -41,14 +46,14 @@ export default function HomePage({ data, onStartBriefing }: HomePageProps) {
           <div className="ai-briefing__footer">
             <span className="ai-briefing__meta">
               <Sparkles size={14} strokeWidth={2} />
-              AI Synthesized
+              {canContinue ? `${remaining} remaining` : 'AI Synthesized'}
             </span>
             <button
               type="button"
               className="ai-briefing__cta"
               onClick={onStartBriefing}
             >
-              Start Briefing
+              {ctaLabel}
               <ArrowRight size={16} strokeWidth={2.5} />
             </button>
           </div>

@@ -3,7 +3,12 @@ import ChatRuntimeProvider from '../chat/ChatRuntimeProvider'
 import ChatThread from './chat/ChatThread'
 import './ChatPage.css'
 
-export default function ChatPage() {
+interface ChatPageProps {
+  initialPrompt?: string
+  onPromptConsumed?: () => void
+}
+
+export default function ChatPage({ initialPrompt, onPromptConsumed }: ChatPageProps) {
   return (
     <ChatRuntimeProvider>
       <div className="chat-page">
@@ -16,7 +21,7 @@ export default function ChatPage() {
           </p>
         </section>
 
-        <ChatThread />
+        <ChatThread initialPrompt={initialPrompt} onPromptConsumed={onPromptConsumed} />
       </div>
     </ChatRuntimeProvider>
   )

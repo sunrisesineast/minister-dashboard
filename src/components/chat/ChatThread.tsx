@@ -15,6 +15,7 @@ import {
   getAutomationView,
 } from '../../chat/automationDemo'
 import AutomationCard from './AutomationCard'
+import ChatPromptLauncher from './ChatPromptLauncher'
 import './ChatThread.css'
 
 const SUGGESTIONS = [
@@ -121,9 +122,16 @@ function AutomationPanel() {
   )
 }
 
-export default function ChatThread() {
+export default function ChatThread({
+  initialPrompt,
+  onPromptConsumed,
+}: {
+  initialPrompt?: string
+  onPromptConsumed?: () => void
+}) {
   return (
     <ThreadPrimitive.Root className="chat-thread">
+      <ChatPromptLauncher prompt={initialPrompt} onConsumed={onPromptConsumed} />
       <ThreadPrimitive.If empty={false}>
         <div className="chat-thread__toolbar">
           <NewChatButton />

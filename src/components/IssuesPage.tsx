@@ -16,6 +16,7 @@ import './IssuesPage.css'
 interface IssuesPageProps {
   issueId?: string
   onActionClick?: (actionId: string) => void
+  onBrowseReports?: () => void
 }
 
 function AgencyStatusRow({ item, maxCases }: { item: AgencyStatus; maxCases: number }) {
@@ -40,6 +41,7 @@ function AgencyStatusRow({ item, maxCases }: { item: AgencyStatus; maxCases: num
 export default function IssuesPage({
   issueId,
   onActionClick,
+  onBrowseReports,
 }: IssuesPageProps) {
   const data = getIssueDossier(issueId)
   const { breadcrumb, title, priority, metrics, synthesis, trend, agencyStatus, quotes, recommendedActions, hotspots, mapCenter, mapZoom } = data
@@ -61,10 +63,19 @@ export default function IssuesPage({
       </section>
 
       <section className="issues-metrics" aria-label="Key metrics">
-        <article className="issues-metric-card">
+        <button
+          type="button"
+          className="issues-metric-card issues-metric-card--interactive"
+          onClick={onBrowseReports}
+          aria-label={`Browse ${metrics.activeReports} active citizen reports`}
+        >
           <span className="issues-metric-card__label">ACTIVE REPORTS</span>
           <span className="issues-metric-card__value">{metrics.activeReports}</span>
-        </article>
+          <span className="issues-metric-card__hint">
+            Browse reports
+            <ChevronRight size={14} strokeWidth={2} />
+          </span>
+        </button>
         <article className="issues-metric-card">
           <span className="issues-metric-card__label">AFFECTED CITIZENS</span>
           <span className="issues-metric-card__value">{metrics.affectedCitizens}</span>
@@ -110,14 +121,29 @@ export default function IssuesPage({
       </section>
 
       <section className="issues-section" aria-label="Citizen sentiment">
-        <h2 className="issues-section__title">CITIZEN SENTIMENT</h2>
+        <div className="issues-section__header">
+          <h2 className="issues-section__title">CITIZEN SENTIMENT</h2>
+          <button
+            type="button"
+            className="issues-section__link"
+            onClick={onBrowseReports}
+          >
+            View all {metrics.activeReports} reports
+            <ChevronRight size={14} strokeWidth={2} />
+          </button>
+        </div>
         <div className="issues-quotes">
           {quotes.map((quote) => (
-            <article key={quote.id} className="issues-quote-card">
+            <button
+              key={quote.id}
+              type="button"
+              className="issues-quote-card issues-quote-card--interactive"
+              onClick={onBrowseReports}
+            >
               <Quote size={18} strokeWidth={1.5} className="issues-quote-card__icon" />
               <p className="issues-quote-card__text">{quote.text}</p>
               <footer className="issues-quote-card__attribution">— {quote.attribution}</footer>
-            </article>
+            </button>
           ))}
         </div>
       </section>
